@@ -60,7 +60,7 @@ create_table :my_tags_table do |t|
 end
 ```
 
-## Entries models changes_map setter
+## changes_map setter logic
 
 The `#changes_map=` method in your entries models expects a hash regardless of the adapter or DB type. If the type you are using requires serialization you should handle that in your entries model.
 
