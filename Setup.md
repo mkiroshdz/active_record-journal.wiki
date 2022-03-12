@@ -27,6 +27,7 @@
 
 > ex: `ActiveRecord::Journal.configuration.autorecording_enabled=false`
 
+See [recording modes](https://github.com/mkiroshdz/active_record-journal/wiki/Recording-Modes) for more information.
 # Models for entries and tags
 
 The gem delegates the user the responsibility of creating the models to persist the CRUDs data with a couple of constraints:
