@@ -21,6 +21,20 @@ The `ActiveRecord::Journal::Journable` module will allow you to use:
 
 # Tracking options
 
+## if
+
+* Expects to receive String, Symbol, Proc, or Lambda.
+* This option defines if a given instance of the tracked model should be tracked depending on the evaluated condition.
+> ex: `journal_reads if: :should_log_read_journals?`
+> ex: `journal_writes if: :should_log_read_journals?`
+
+## unless
+
+* Expects to receive String, Symbol, Proc, or Lambda.
+* This option defines if a given instance of the tracked model should be tracked depending on the evaluated condition.
+> ex: `journal_reads unless: :should_not_log_read_journals?`
+> ex: `journal_writes unless :should_not_log_read_journals?`
+
 ## entries_class
 
 * Expects to receive Class and defaults to `ActiveRecord::Journal.configuration.entries_class`
