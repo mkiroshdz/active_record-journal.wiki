@@ -19,7 +19,22 @@ The `ActiveRecord::Journal::Journable` module will allow you to use:
 * `journal_writes` to track creates, updates, and destroys
 * `journal_reads` to track reads.
 
-# Tracking options
+# Tracking
+
+`journal_writes` and `journal_reads` define a set of rules that are evaluated one by one when a CRUD is triggered. If the rule will create an entry will depend on the options provided.
+
+ex:
+
+```ruby
+class Book < ApplicationRecord    
+  journal_reads unless: :best_seller?
+  journal_reads entries_class: CustomBookChangeLog, tag_class: BookChangeTag, if: :best_seller?
+  journal_writes on: %i[create update]
+  journal_writes on: %i[destroy], if: ->(record) { record.best_seller? }
+end
+```
+
+# Options
 
 ## if
 
