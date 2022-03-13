@@ -57,6 +57,8 @@ end
 
 ```ruby
 create_table :my_tags_table do |t|
+   t.string :journable_type
+   t.integer :journable_id
    # Your definitions
 end
 ```
